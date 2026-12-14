@@ -4,7 +4,7 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 
 const routes = require('./route')
-// const errorHandler = require('./middlewares/error.middleware');
+const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
 
@@ -15,6 +15,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
 
 app.use('/api/v1', routes);
-// app.use(errorHandler);
+app.use(errorHandler);
 
 module.exports = app;
