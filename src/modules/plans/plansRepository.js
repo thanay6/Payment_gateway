@@ -1,10 +1,20 @@
 
 const { Plans } = require("../../config/sequelize");
 
-const create = async (data) => {
-    return await Plans.create(data);
+const create = async (data, options = {}) => {
+    return await Plans.create(data, options);
 };
 
+const updatePlan = async (planId, data, options = {}) => {
+    const [updatedRows] = await Plans.update(data, {
+        where: {
+            id: planId,
+        },
+        ...options,
+    });
+
+    return updatedRows;
+};
 const findById = async (id) => {
     return await Plans.findByPk(id);
 };
@@ -13,7 +23,7 @@ const findAll = async (filters = {}) => {
     const where = {};
 
     console.log(filters);
-    
+
 
     if (filters.plan_for) {
         where.plan_for = filters.plan_for;
@@ -24,7 +34,7 @@ const findAll = async (filters = {}) => {
     }
 
     console.log(where);
-    
+
     return await Plans.findAndCountAll({
         where,
         limit: filters.limit,
@@ -33,7 +43,7 @@ const findAll = async (filters = {}) => {
     });
 };
 
-const update = async (plan, data) => {
+const update = async (plan, data, options) => {
     return await plan.update(data);
 };
 
@@ -47,4 +57,5 @@ module.exports = {
     findAll,
     update,
     deletePlan,
+    updatePlan,
 };

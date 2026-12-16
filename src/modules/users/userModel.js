@@ -46,6 +46,11 @@ const initUserModel = (sequelize) => {
                 allowNull: false,
                 defaultValue: 'ACTIVE',
             },
+
+            subscribed: {
+                type: DataTypes.BOOLEAN,
+                default: false,
+            }
         },
         {
             tableName: 'users',
@@ -60,6 +65,9 @@ const initUserModel = (sequelize) => {
         }
     );
 
+    // User.sync({ alter: true, })
+    //     .then(() => console.log('user tables synced.'))
+    //     .catch((error) => console.error('Error syncing database:', error));
     return User;
 };
 
